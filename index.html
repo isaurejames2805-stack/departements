@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Départements</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Départements">
+<meta name="theme-color" content="#F8FAFC">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bleu:#2F7BFF; --vert:#16C172; --jaune:#FFC53D; --fuchsia:#E93EA0;
+    --rouge:#F0413B; --violet:#8B5CF6; --turquoise:#12C2CB; --orange:#FF8A29;
+    --gris:#94A3B8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:#F8FAFC;font-family:Poppins,system-ui,sans-serif;
+    padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);
+    color:#1E293B;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+  .cube{border:none;border-radius:16px;font-family:inherit;font-weight:700;color:#fff;
+        box-shadow:0 5px 0 0 rgba(0,0,0,.18);padding:16px 24px;font-size:16px;transition:transform .05s}
+  .cube:active{transform:translateY(4px)}
+  .cube.petit{padding:8px 16px;font-size:14px;box-shadow:0 4px 0 0 rgba(0,0,0,.15)}
+  .cube:disabled{opacity:.4}
+  .banniere{background:var(--bleu);border-radius:24px;padding:28px 24px;color:#fff;
+            box-shadow:0 6px 0 0 rgba(0,0,0,.18)}
+  .banniere .kicker{font-size:12px;font-weight:700;letter-spacing:.2em;opacity:.8}
+  .banniere h1{margin:4px 0 0;font-size:30px;font-weight:800;line-height:1.15}
+  .banniere p{margin:8px 0 0;font-size:14px;opacity:.9}
+  h2{font-size:18px;font-weight:700;margin:28px 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border-radius:16px;padding:8px 16px;font-size:14px;font-weight:700;font-family:inherit;
+        background:#fff;color:#475569;border:2px solid #E2E8F0;box-shadow:0 4px 0 0 rgba(0,0,0,.12)}
+  .chip.tout{background:#CBD5E1;color:#fff;border-color:#CBD5E1}
+  .chip.tout.on{background:#1E293B;border-color:#1E293B}
+  .barre{height:8px;border-radius:99px;background:#E2E8F0;overflow:hidden;margin-top:8px}
+  .barre span{display:block;height:100%;border-radius:99px;transition:width .2s}
+  .haut{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#64748B}
+  .haut button{background:none;border:none;font-family:inherit;font-weight:700;font-size:14px;color:#94A3B8;padding:0}
+  .numero{margin-top:32px;border-radius:24px;padding:48px 0;text-align:center;color:#fff;
+          box-shadow:0 6px 0 0 rgba(0,0,0,.18);font-size:76px;font-weight:800;letter-spacing:-2px}
+  input[type=text]{width:100%;margin-top:24px;border-radius:16px;background:#fff;border:3px solid #E2E8F0;
+        padding:16px 20px;font-size:20px;font-weight:600;font-family:inherit;color:#1E293B;outline:none}
+  input[type=text]:disabled{background:#F1F5F9}
+  .retour{margin-top:16px;min-height:64px}
+  .ligne{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 16px;margin-bottom:8px}
+  .ligne .num{width:48px;font-weight:800;font-size:18px}
+  .ligne .nom{flex:1;font-weight:600;color:#334155}
+  .ligne .reg{font-size:12px;color:#94A3B8}
+  .score{border-radius:24px;padding:32px 24px;text-align:center;color:#fff;box-shadow:0 6px 0 0 rgba(0,0,0,.18)}
+  .score .gros{font-size:56px;font-weight:800}
+  .score .petit{margin-top:8px;font-size:14px;font-weight:600;opacity:.9}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .lien{background:none;border:none;font-family:inherit;font-weight:700;font-size:14px;color:var(--violet)}
+  .cache{display:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const C={bleu:"#2F7BFF",vert:"#16C172",jaune:"#FFC53D",fuchsia:"#E93EA0",rouge:"#F0413B",violet:"#8B5CF6",turquoise:"#12C2CB",orange:"#FF8A29"};
+const CYCLE=[C.bleu,C.vert,C.jaune,C.fuchsia,C.rouge,C.violet,C.turquoise,C.orange];
+
+const DEPTS=[
+{n:"01",nom:"Ain",r:"Auvergne-Rhône-Alpes"},
+{n:"02",nom:"Aisne",r:"Hauts-de-France"},
+{n:"03",nom:"Allier",r:"Auvergne-Rhône-Alpes"},
+{n:"04",nom:"Alpes-de-Haute-Provence",r:"Provence-Alpes-Côte d'Azur",alt:["alpes haute provence"]},
+{n:"05",nom:"Hautes-Alpes",r:"Provence-Alpes-Côte d'Azur"},
+{n:"06",nom:"Alpes-Maritimes",r:"Provence-Alpes-Côte d'Azur"},
+{n:"07",nom:"Ardèche",r:"Auvergne-Rhône-Alpes"},
+{n:"08",nom:"Ardennes",r:"Grand Est"},
+{n:"09",nom:"Ariège",r:"Occitanie"},
+{n:"10",nom:"Aube",r:"Grand Est"},
+{n:"11",nom:"Aude",r:"Occitanie"},
+{n:"12",nom:"Aveyron",r:"Occitanie"},
+{n:"13",nom:"Bouches-du-Rhône",r:"Provence-Alpes-Côte d'Azur",alt:["bouches du rhone"]},
+{n:"14",nom:"Calvados",r:"Normandie"},
+{n:"15",nom:"Cantal",r:"Auvergne-Rhône-Alpes"},
+{n:"16",nom:"Charente",r:"Nouvelle-Aquitaine"},
+{n:"17",nom:"Charente-Maritime",r:"Nouvelle-Aquitaine"},
+{n:"18",nom:"Cher",r:"Centre-Val de Loire"},
+{n:"19",nom:"Corrèze",r:"Nouvelle-Aquitaine"},
+{n:"2A",nom:"Corse-du-Sud",r:"Corse",alt:["corse du sud"]},
+{n:"2B",nom:"Haute-Corse",r:"Corse"},
+{n:"21",nom:"Côte-d'Or",r:"Bourgogne-Franche-Comté",alt:["cote d or","cotes d or"]},
+{n:"22",nom:"Côtes-d'Armor",r:"Bretagne",alt:["cotes d armor","cote d armor"]},
+{n:"23",nom:"Creuse",r:"Nouvelle-Aquitaine"},
+{n:"24",nom:"Dordogne",r:"Nouvelle-Aquitaine"},
+{n:"25",nom:"Doubs",r:"Bourgogne-Franche-Comté"},
+{n:"26",nom:"Drôme",r:"Auvergne-Rhône-Alpes"},
+{n:"27",nom:"Eure",r:"Normandie"},
+{n:"28",nom:"Eure-et-Loir",r:"Centre-Val de Loire"},
+{n:"29",nom:"Finistère",r:"Bretagne"},
+{n:"30",nom:"Gard",r:"Occitanie"},
+{n:"31",nom:"Haute-Garonne",r:"Occitanie"},
+{n:"32",nom:"Gers",r:"Occitanie"},
+{n:"33",nom:"Gironde",r:"Nouvelle-Aquitaine"},
+{n:"34",nom:"Hérault",r:"Occitanie"},
+{n:"35",nom:"Ille-et-Vilaine",r:"Bretagne"},
+{n:"36",nom:"Indre",r:"Centre-Val de Loire"},
+{n:"37",nom:"Indre-et-Loire",r:"Centre-Val de Loire"},
+{n:"38",nom:"Isère",r:"Auvergne-Rhône-Alpes"},
+{n:"39",nom:"Jura",r:"Bourgogne-Franche-Comté"},
+{n:"40",nom:"Landes",r:"Nouvelle-Aquitaine"},
+{n:"41",nom:"Loir-et-Cher",r:"Centre-Val de Loire"},
+{n:"42",nom:"Loire",r:"Auvergne-Rhône-Alpes"},
+{n:"43",nom:"Haute-Loire",r:"Auvergne-Rhône-Alpes"},
+{n:"44",nom:"Loire-Atlantique",r:"Pays de la Loire"},
+{n:"45",nom:"Loiret",r:"Centre-Val de Loire"},
+{n:"46",nom:"Lot",r:"Occitanie"},
+{n:"47",nom:"Lot-et-Garonne",r:"Nouvelle-Aquitaine"},
+{n:"48",nom:"Lozère",r:"Occitanie"},
+{n:"49",nom:"Maine-et-Loire",r:"Pays de la Loire"},
+{n:"50",nom:"Manche",r:"Normandie"},
+{n:"51",nom:"Marne",r:"Grand Est"},
+{n:"52",nom:"Haute-Marne",r:"Grand Est"},
+{n:"53",nom:"Mayenne",r:"Pays de la Loire"},
+{n:"54",nom:"Meurthe-et-Moselle",r:"Grand Est"},
+{n:"55",nom:"Meuse",r:"Grand Est"},
+{n:"56",nom:"Morbihan",r:"Bretagne"},
+{n:"57",nom:"Moselle",r:"Grand Est"},
+{n:"58",nom:"Nièvre",r:"Bourgogne-Franche-Comté"},
+{n:"59",nom:"Nord",r:"Hauts-de-France"},
+{n:"60",nom:"Oise",r:"Hauts-de-France"},
+{n:"61",nom:"Orne",r:"Normandie"},
+{n:"62",nom:"Pas-de-Calais",r:"Hauts-de-France"},
+{n:"63",nom:"Puy-de-Dôme",r:"Auvergne-Rhône-Alpes"},
+{n:"64",nom:"Pyrénées-Atlantiques",r:"Nouvelle-Aquitaine"},
+{n:"65",nom:"Hautes-Pyrénées",r:"Occitanie"},
+{n:"66",nom:"Pyrénées-Orientales",r:"Occitanie"},
+{n:"67",nom:"Bas-Rhin",r:"Grand Est"},
+{n:"68",nom:"Haut-Rhin",r:"Grand Est"},
+{n:"69",nom:"Rhône",r:"Auvergne-Rhône-Alpes"},
+{n:"70",nom:"Haute-Saône",r:"Bourgogne-Franche-Comté"},
+{n:"71",nom:"Saône-et-Loire",r:"Bourgogne-Franche-Comté"},
+{n:"72",nom:"Sarthe",r:"Pays de la Loire"},
+{n:"73",nom:"Savoie",r:"Auvergne-Rhône-Alpes"},
+{n:"74",nom:"Haute-Savoie",r:"Auvergne-Rhône-Alpes"},
+{n:"75",nom:"Paris",r:"Île-de-France"},
+{n:"76",nom:"Seine-Maritime",r:"Normandie"},
+{n:"77",nom:"Seine-et-Marne",r:"Île-de-France"},
+{n:"78",nom:"Yvelines",r:"Île-de-France",alt:["les yvelines"]},
+{n:"79",nom:"Deux-Sèvres",r:"Nouvelle-Aquitaine"},
+{n:"80",nom:"Somme",r:"Hauts-de-France"},
+{n:"81",nom:"Tarn",r:"Occitanie"},
+{n:"82",nom:"Tarn-et-Garonne",r:"Occitanie"},
+{n:"83",nom:"Var",r:"Provence-Alpes-Côte d'Azur"},
+{n:"84",nom:"Vaucluse",r:"Provence-Alpes-Côte d'Azur"},
+{n:"85",nom:"Vendée",r:"Pays de la Loire"},
+{n:"86",nom:"Vienne",r:"Nouvelle-Aquitaine"},
+{n:"87",nom:"Haute-Vienne",r:"Nouvelle-Aquitaine"},
+{n:"88",nom:"Vosges",r:"Grand Est"},
+{n:"89",nom:"Yonne",r:"Bourgogne-Franche-Comté"},
+{n:"90",nom:"Territoire de Belfort",r:"Bourgogne-Franche-Comté",alt:["belfort"]},
+{n:"91",nom:"Essonne",r:"Île-de-France"},
+{n:"92",nom:"Hauts-de-Seine",r:"Île-de-France"},
+{n:"93",nom:"Seine-Saint-Denis",r:"Île-de-France",alt:["seine st denis"]},
+{n:"94",nom:"Val-de-Marne",r:"Île-de-France"},
+{n:"95",nom:"Val-d'Oise",r:"Île-de-France",alt:["val d oise"]},
+{n:"971",nom:"Guadeloupe",r:"Outre-mer",alt:["la guadeloupe"]},
+{n:"972",nom:"Martinique",r:"Outre-mer",alt:["la martinique"]},
+{n:"973",nom:"Guyane",r:"Outre-mer",alt:["la guyane"]},
+{n:"974",nom:"La Réunion",r:"Outre-mer",alt:["reunion"]},
+{n:"976",nom:"Mayotte",r:"Outre-mer"}
+];
+
+const REGIONS=[...new Set(DEPTS.map(d=>d.r))];
+const couleurRegion=r=>CYCLE[REGIONS.indexOf(r)%CYCLE.length];
+
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[’'`\-–—]/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\bst\b/g,"saint")
+  .replace(/\s+/g," ").trim();
+
+function distance(a,b){
+  const m=a.length,n=b.length;let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];
+    for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}
+    prev=cur;}
+  return prev[n];
+}
+const cibles=d=>[norm(d.nom),...(d.alt||[]).map(norm)];
+
+function evaluer(saisie,dept){
+  const s=norm(saisie);
+  if(!s)return "faux";
+  if(cibles(dept).includes(s))return "juste";
+  const ecart=Math.min(...cibles(dept).map(c=>distance(s,c)));
+  const ailleurs=Math.min(...DEPTS.filter(x=>x.n!==dept.n).flatMap(x=>cibles(x).map(c=>distance(s,c))));
+  if(ailleurs<=ecart)return "faux";
+  const seuil=Math.max(1,Math.round(norm(dept.nom).length*0.34));
+  return ecart<=seuil?"presque":"faux";
+}
+
+const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- état ---------- */
+let ecran="accueil", regions=[], file=[], i=0, etat=null, bons=0, serie=0, record=0, rates=[];
+const selection=()=>regions.length?DEPTS.filter(d=>regions.includes(d.r)):DEPTS;
+const app=document.getElementById("app");
+
+function lancer(liste){
+  file=melange(liste);i=0;etat=null;bons=0;serie=0;record=0;rates=[];ecran="jeu";rendre();
+  setTimeout(()=>document.getElementById("champ")?.focus(),80);
+}
+
+function valider(){
+  const dept=file[i];const champ=document.getElementById("champ");
+  if(!dept||etat==="juste"||etat==="faux")return;
+  const res=evaluer(champ.value,dept);
+  if(res==="juste"){
+    etat="juste";bons++;serie++;record=Math.max(record,serie);rendre();
+    setTimeout(suivant,750);
+  }else if(res==="presque"){etat="presque";rendre();champ2();}
+  else{etat="faux";serie=0;if(!rates.some(x=>x.n===dept.n))rates.push(dept);rendre();}
+}
+function champ2(){const c=document.getElementById("champ");if(c){c.focus();c.setSelectionRange(c.value.length,c.value.length);}}
+
+function suivant(){
+  if(i+1>=file.length){ecran="fin";rendre();return;}
+  i++;etat=null;rendre();
+  setTimeout(()=>document.getElementById("champ")?.focus(),60);
+}
+function passer(){
+  const dept=file[i];if(!dept)return;
+  etat="faux";serie=0;if(!rates.some(x=>x.n===dept.n))rates.push(dept);rendre();
+}
+
+/* ---------- rendu ---------- */
+function rendre(){
+  if(ecran==="accueil")return vueAccueil();
+  if(ecran==="fin")return vueFin();
+  vueJeu();
+}
+
+function vueAccueil(){
+  const sel=selection();
+  app.innerHTML=`
+    <div class="banniere">
+      <div class="kicker">GÉOGRAPHIE</div>
+      <h1>Numéro → département</h1>
+      <p>Un numéro s'affiche, tu écris le nom. Accents et tirets ignorés.</p>
+    </div>
+    <h2>Choisis tes régions</h2>
+    <div class="chips">
+      <button class="chip tout ${regions.length===0?"on":""}" data-tout="1">Les 101</button>
+      ${REGIONS.map(r=>{const on=regions.includes(r);const c=couleurRegion(r);
+        return `<button class="chip" data-region="${esc(r)}" style="${on?`background:${c};border-color:${c};color:${c===C.jaune?"#4A3200":"#fff"}`:""}">${esc(r)}</button>`;}).join("")}
+    </div>
+    <div class="actions">
+      <button class="cube" id="go" style="background:var(--vert)">Commencer (${sel.length})</button>
+    </div>`;
+  app.querySelector("[data-tout]").onclick=()=>{regions=[];vueAccueil();};
+  app.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{
+    const r=b.dataset.region;
+    regions=regions.includes(r)?regions.filter(x=>x!==r):[...regions,r];
+    vueAccueil();
+  });
+  document.getElementById("go").onclick=()=>lancer(selection());
+}
+
+function vueJeu(){
+  const dept=file[i];const c=couleurRegion(dept.r);
+  const cadre=etat==="juste"?C.vert:etat==="faux"?C.rouge:etat==="presque"?C.orange:"#E2E8F0";
+  const bloque=etat==="juste"||etat==="faux";
+  app.innerHTML=`
+    <div class="haut">
+      <button id="quitter">← Quitter</button>
+      <span>${i+1} / ${file.length}</span>
+      <span style="color:var(--vert)">${bons} bons${serie>1?` · série ${serie}`:""}</span>
+    </div>
+    <div class="barre"><span style="width:${((i+(etat==="juste"?1:0))/file.length)*100}%;background:${c}"></span></div>
+    <div class="numero" style="background:${c}">${dept.n}</div>
+    <input type="text" id="champ" placeholder="Écris le département…" autocomplete="off" autocorrect="off"
+           autocapitalize="off" spellcheck="false" ${bloque?"disabled":""} value="">
+    <div class="retour">
+      ${etat==="juste"?`<p style="color:var(--vert);font-weight:700;font-size:18px;margin:0">Bravo — ${esc(dept.nom)}</p>`:""}
+      ${etat==="presque"?`<p style="color:var(--orange);font-weight:700;margin:0">Presque ! Il y a une faute de frappe, réessaie.</p>`:""}
+      ${etat==="faux"?`<div class="ligne" style="border-left:6px solid ${C.rouge}">
+          <div><div style="font-weight:800;font-size:18px">${esc(dept.nom)}</div>
+          <div style="font-size:14px;color:#64748B">${esc(dept.r)}</div></div></div>`:""}
+    </div>
+    <div class="actions" style="margin-top:8px">
+      ${etat==="faux"
+        ? `<button class="cube" id="next" style="background:var(--bleu)">Suivant →</button>`
+        : `<button class="cube" id="ok" style="background:var(--vert)" ${etat==="juste"?"disabled":""}>Valider</button>
+           <button class="cube petit" id="skip" style="background:var(--gris)" ${etat==="juste"?"disabled":""}>Je sais pas</button>`}
+    </div>`;
+  const champ=document.getElementById("champ");
+  if(champ&&window._saisie!==undefined&&etat==="presque"){champ.value=window._saisie;}
+  document.getElementById("quitter").onclick=()=>{ecran="accueil";rendre();};
+  if(champ){
+    champ.oninput=e=>{window._saisie=e.target.value;if(etat==="presque"){etat=null;}};
+    champ.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();etat==="faux"?suivant():valider();}};
+  }
+  document.getElementById("ok")?.addEventListener("click",valider);
+  document.getElementById("skip")?.addEventListener("click",passer);
+  document.getElementById("next")?.addEventListener("click",suivant);
+  if(!bloque&&etat!=="presque")window._saisie="";
+}
+
+function vueFin(){
+  const total=file.length,pct=Math.round((bons/total)*100);
+  const fond=pct>=80?C.vert:pct>=50?C.orange:C.rouge;
+  const bilan=`${bons}/${total} · ${pct}% · série ${record}`+(rates.length?` · ratés : ${rates.map(d=>d.n+" "+d.nom).join(", ")}`:" · aucun raté");
+  app.innerHTML=`
+    <div class="score" style="background:${fond}">
+      <div class="gros">${bons}/${total}</div>
+      <div class="petit">${pct}% · meilleure série : ${record}</div>
+    </div>
+    ${rates.length?`
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px">
+        <h2 style="margin:0">À revoir (${rates.length})</h2>
+        <button class="lien" id="copier">Copier le bilan</button>
+      </div>
+      ${rates.map(d=>`<div class="ligne" style="border-left:6px solid ${couleurRegion(d.r)}">
+        <span class="num">${d.n}</span><span class="nom">${esc(d.nom)}</span><span class="reg">${esc(d.r)}</span></div>`).join("")}
+    `:""}
+    <div class="actions">
+      ${rates.length?`<button class="cube" id="revoir" style="background:var(--fuchsia)">Rejouer les ratés</button>`:""}
+      <button class="cube" id="rejouer" style="background:var(--bleu)">Recommencer</button>
+      <button class="cube petit" id="home" style="background:var(--gris)">Accueil</button>
+    </div>`;
+  document.getElementById("copier")?.addEventListener("click",()=>navigator.clipboard?.writeText(bilan));
+  document.getElementById("revoir")?.addEventListener("click",()=>lancer(rates));
+  document.getElementById("rejouer").onclick=()=>lancer(selection());
+  document.getElementById("home").onclick=()=>{ecran="accueil";rendre();};
+}
+
+rendre();
+</script>
+</body>
+</html>
