@@ -14,174 +14,219 @@
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bleu:#2F7BFF; --vert:#16C172; --jaune:#FFC53D; --fuchsia:#E93EA0;
-    --rouge:#F0413B; --violet:#8B5CF6; --turquoise:#12C2CB; --orange:#FF8A29;
-    --gris:#94A3B8;
-  }
+  :root{--bleu:#2F7BFF;--vert:#16C172;--jaune:#FFC53D;--fuchsia:#E93EA0;
+        --rouge:#F0413B;--violet:#8B5CF6;--turquoise:#12C2CB;--orange:#FF8A29;--gris:#94A3B8;}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{
-    margin:0;background:#F8FAFC;font-family:Poppins,system-ui,sans-serif;
-    padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);
-    color:#1E293B;
-  }
+  body{margin:0;background:#F8FAFC;font-family:Poppins,system-ui,sans-serif;
+       padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 18px);color:#1E293B}
   .wrap{max-width:560px;margin:0 auto}
   .cube{border:none;border-radius:16px;font-family:inherit;font-weight:700;color:#fff;
-        box-shadow:0 5px 0 0 rgba(0,0,0,.18);padding:16px 24px;font-size:16px;transition:transform .05s}
+        box-shadow:0 5px 0 0 rgba(0,0,0,.18);padding:15px 22px;font-size:16px;transition:transform .05s}
   .cube:active{transform:translateY(4px)}
-  .cube.petit{padding:8px 16px;font-size:14px;box-shadow:0 4px 0 0 rgba(0,0,0,.15)}
+  .cube.petit{padding:8px 15px;font-size:14px;box-shadow:0 4px 0 0 rgba(0,0,0,.15)}
   .cube:disabled{opacity:.4}
-  .banniere{background:var(--bleu);border-radius:24px;padding:28px 24px;color:#fff;
-            box-shadow:0 6px 0 0 rgba(0,0,0,.18)}
+  .banniere{background:var(--bleu);border-radius:24px;padding:26px 22px;color:#fff;box-shadow:0 6px 0 0 rgba(0,0,0,.18)}
   .banniere .kicker{font-size:12px;font-weight:700;letter-spacing:.2em;opacity:.8}
-  .banniere h1{margin:4px 0 0;font-size:30px;font-weight:800;line-height:1.15}
+  .banniere h1{margin:4px 0 0;font-size:29px;font-weight:800;line-height:1.15}
   .banniere p{margin:8px 0 0;font-size:14px;opacity:.9}
-  h2{font-size:18px;font-weight:700;margin:28px 0 12px}
+  h2{font-size:17px;font-weight:700;margin:24px 0 10px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border-radius:16px;padding:8px 16px;font-size:14px;font-weight:700;font-family:inherit;
+  .chip{border-radius:16px;padding:8px 15px;font-size:14px;font-weight:700;font-family:inherit;
         background:#fff;color:#475569;border:2px solid #E2E8F0;box-shadow:0 4px 0 0 rgba(0,0,0,.12)}
   .chip.tout{background:#CBD5E1;color:#fff;border-color:#CBD5E1}
   .chip.tout.on{background:#1E293B;border-color:#1E293B}
+  .modes{display:flex;gap:10px;margin-top:18px}
+  .mode{flex:1;border-radius:18px;padding:14px;font-family:inherit;font-weight:700;font-size:14px;
+        background:#fff;border:2px solid #E2E8F0;color:#475569;box-shadow:0 4px 0 0 rgba(0,0,0,.12);text-align:left}
+  .mode small{display:block;font-weight:400;font-size:11.5px;color:#94A3B8;margin-top:3px}
+  .mode.on{border-color:var(--bleu);color:var(--bleu)}
+  .mode.on small{color:var(--bleu);opacity:.75}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .carte-info{background:#fff;border-radius:16px;padding:12px 14px}
+  .carte-info .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94A3B8}
+  .carte-info .val{font-size:22px;font-weight:800;margin-top:2px}
   .barre{height:8px;border-radius:99px;background:#E2E8F0;overflow:hidden;margin-top:8px}
   .barre span{display:block;height:100%;border-radius:99px;transition:width .2s}
-  .haut{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#64748B}
+  .haut{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#64748B;align-items:center}
   .haut button{background:none;border:none;font-family:inherit;font-weight:700;font-size:14px;color:#94A3B8;padding:0}
-  .numero{margin-top:32px;border-radius:24px;padding:48px 0;text-align:center;color:#fff;
-          box-shadow:0 6px 0 0 rgba(0,0,0,.18);font-size:76px;font-weight:800;letter-spacing:-2px}
-  input[type=text]{width:100%;margin-top:24px;border-radius:16px;background:#fff;border:3px solid #E2E8F0;
-        padding:16px 20px;font-size:20px;font-weight:600;font-family:inherit;color:#1E293B;outline:none}
+  .numero{margin-top:24px;border-radius:24px;padding:44px 0;text-align:center;color:#fff;
+          box-shadow:0 6px 0 0 rgba(0,0,0,.18);font-size:70px;font-weight:800;letter-spacing:-2px}
+  input[type=text]{width:100%;margin-top:20px;border-radius:16px;background:#fff;border:3px solid #E2E8F0;
+        padding:15px 18px;font-size:20px;font-weight:600;font-family:inherit;color:#1E293B;outline:none}
   input[type=text]:disabled{background:#F1F5F9}
-  .retour{margin-top:16px;min-height:64px}
-  .ligne{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 16px;margin-bottom:8px}
-  .ligne .num{width:48px;font-weight:800;font-size:18px}
-  .ligne .nom{flex:1;font-weight:600;color:#334155}
-  .ligne .reg{font-size:12px;color:#94A3B8}
-  .score{border-radius:24px;padding:32px 24px;text-align:center;color:#fff;box-shadow:0 6px 0 0 rgba(0,0,0,.18)}
-  .score .gros{font-size:56px;font-weight:800}
-  .score .petit{margin-top:8px;font-size:14px;font-weight:600;opacity:.9}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-  .lien{background:none;border:none;font-family:inherit;font-weight:700;font-size:14px;color:var(--violet)}
-  .cache{display:none}
+  .retour{margin-top:14px;min-height:70px}
+  .ligne{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:11px 14px;margin-bottom:8px}
+  .ligne .num{width:46px;font-weight:800;font-size:17px}
+  .ligne .nom{flex:1;font-weight:600;color:#334155;font-size:14.5px}
+  .ligne .reg{font-size:11.5px;color:#94A3B8;text-align:right}
+  .score{border-radius:24px;padding:30px 22px;text-align:center;color:#fff;box-shadow:0 6px 0 0 rgba(0,0,0,.18)}
+  .score .gros{font-size:54px;font-weight:800}
+  .score .ptit{margin-top:6px;font-size:14px;font-weight:600;opacity:.9}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .lien{background:none;border:none;font-family:inherit;font-weight:700;font-size:13.5px;color:var(--violet)}
+  .consigne{margin-top:18px;background:#fff;border-radius:18px;padding:14px 16px;text-align:center}
+  .consigne .quoi{font-size:24px;font-weight:800}
+  .consigne .sous{font-size:12.5px;color:#94A3B8;font-weight:600;margin-top:2px}
+  svg.carte{width:100%;height:auto;margin-top:12px;display:block;touch-action:manipulation}
+  .france{fill:#E8EEF7;stroke:#CBD5E1;stroke-width:.35}
+  .inset{fill:#fff;stroke:var(--bleu);stroke-width:.35;stroke-dasharray:1.2 1}
+  .dep{fill:#E8EEF7;stroke:#fff;stroke-width:.18;transition:fill .15s}
+  .dep.ok{fill:#16C172}
+  .dep.ko{fill:#F0413B}
+  .dep.cible{fill:#2F7BFF}
+  .charge{margin-top:24px;text-align:center;color:#94A3B8;font-weight:600;font-size:14px}
+  .pt{fill:#CBD5E1}
+  .pt.ok{fill:var(--vert)}
+  .pt.ko{fill:var(--rouge)}
+  .pt.cible{fill:var(--bleu)}
+  .etiq{font-size:2.1px;font-weight:700;fill:#334155;text-anchor:middle;font-family:Poppins,sans-serif}
+  .insetlbl{font-size:2.4px;font-weight:700;fill:#2F7BFF;font-family:Poppins,sans-serif}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
-
 <script>
-const C={bleu:"#2F7BFF",vert:"#16C172",jaune:"#FFC53D",fuchsia:"#E93EA0",rouge:"#F0413B",violet:"#8B5CF6",turquoise:"#12C2CB",orange:"#FF8A29"};
+const C={bleu:"#2F7BFF",vert:"#16C172",jaune:"#FFC53D",fuchsia:"#E93EA0",rouge:"#F0413B",
+         violet:"#8B5CF6",turquoise:"#12C2CB",orange:"#FF8A29",gris:"#94A3B8"};
 const CYCLE=[C.bleu,C.vert,C.jaune,C.fuchsia,C.rouge,C.violet,C.turquoise,C.orange];
-
+const CLE="quizdepts:v2";
+/* n = numéro, nom, r = région, x/y = longitude/latitude de la préfecture */
 const DEPTS=[
-{n:"01",nom:"Ain",r:"Auvergne-Rhône-Alpes"},
-{n:"02",nom:"Aisne",r:"Hauts-de-France"},
-{n:"03",nom:"Allier",r:"Auvergne-Rhône-Alpes"},
-{n:"04",nom:"Alpes-de-Haute-Provence",r:"Provence-Alpes-Côte d'Azur",alt:["alpes haute provence"]},
-{n:"05",nom:"Hautes-Alpes",r:"Provence-Alpes-Côte d'Azur"},
-{n:"06",nom:"Alpes-Maritimes",r:"Provence-Alpes-Côte d'Azur"},
-{n:"07",nom:"Ardèche",r:"Auvergne-Rhône-Alpes"},
-{n:"08",nom:"Ardennes",r:"Grand Est"},
-{n:"09",nom:"Ariège",r:"Occitanie"},
-{n:"10",nom:"Aube",r:"Grand Est"},
-{n:"11",nom:"Aude",r:"Occitanie"},
-{n:"12",nom:"Aveyron",r:"Occitanie"},
-{n:"13",nom:"Bouches-du-Rhône",r:"Provence-Alpes-Côte d'Azur",alt:["bouches du rhone"]},
-{n:"14",nom:"Calvados",r:"Normandie"},
-{n:"15",nom:"Cantal",r:"Auvergne-Rhône-Alpes"},
-{n:"16",nom:"Charente",r:"Nouvelle-Aquitaine"},
-{n:"17",nom:"Charente-Maritime",r:"Nouvelle-Aquitaine"},
-{n:"18",nom:"Cher",r:"Centre-Val de Loire"},
-{n:"19",nom:"Corrèze",r:"Nouvelle-Aquitaine"},
-{n:"2A",nom:"Corse-du-Sud",r:"Corse",alt:["corse du sud"]},
-{n:"2B",nom:"Haute-Corse",r:"Corse"},
-{n:"21",nom:"Côte-d'Or",r:"Bourgogne-Franche-Comté",alt:["cote d or","cotes d or"]},
-{n:"22",nom:"Côtes-d'Armor",r:"Bretagne",alt:["cotes d armor","cote d armor"]},
-{n:"23",nom:"Creuse",r:"Nouvelle-Aquitaine"},
-{n:"24",nom:"Dordogne",r:"Nouvelle-Aquitaine"},
-{n:"25",nom:"Doubs",r:"Bourgogne-Franche-Comté"},
-{n:"26",nom:"Drôme",r:"Auvergne-Rhône-Alpes"},
-{n:"27",nom:"Eure",r:"Normandie"},
-{n:"28",nom:"Eure-et-Loir",r:"Centre-Val de Loire"},
-{n:"29",nom:"Finistère",r:"Bretagne"},
-{n:"30",nom:"Gard",r:"Occitanie"},
-{n:"31",nom:"Haute-Garonne",r:"Occitanie"},
-{n:"32",nom:"Gers",r:"Occitanie"},
-{n:"33",nom:"Gironde",r:"Nouvelle-Aquitaine"},
-{n:"34",nom:"Hérault",r:"Occitanie"},
-{n:"35",nom:"Ille-et-Vilaine",r:"Bretagne"},
-{n:"36",nom:"Indre",r:"Centre-Val de Loire"},
-{n:"37",nom:"Indre-et-Loire",r:"Centre-Val de Loire"},
-{n:"38",nom:"Isère",r:"Auvergne-Rhône-Alpes"},
-{n:"39",nom:"Jura",r:"Bourgogne-Franche-Comté"},
-{n:"40",nom:"Landes",r:"Nouvelle-Aquitaine"},
-{n:"41",nom:"Loir-et-Cher",r:"Centre-Val de Loire"},
-{n:"42",nom:"Loire",r:"Auvergne-Rhône-Alpes"},
-{n:"43",nom:"Haute-Loire",r:"Auvergne-Rhône-Alpes"},
-{n:"44",nom:"Loire-Atlantique",r:"Pays de la Loire"},
-{n:"45",nom:"Loiret",r:"Centre-Val de Loire"},
-{n:"46",nom:"Lot",r:"Occitanie"},
-{n:"47",nom:"Lot-et-Garonne",r:"Nouvelle-Aquitaine"},
-{n:"48",nom:"Lozère",r:"Occitanie"},
-{n:"49",nom:"Maine-et-Loire",r:"Pays de la Loire"},
-{n:"50",nom:"Manche",r:"Normandie"},
-{n:"51",nom:"Marne",r:"Grand Est"},
-{n:"52",nom:"Haute-Marne",r:"Grand Est"},
-{n:"53",nom:"Mayenne",r:"Pays de la Loire"},
-{n:"54",nom:"Meurthe-et-Moselle",r:"Grand Est"},
-{n:"55",nom:"Meuse",r:"Grand Est"},
-{n:"56",nom:"Morbihan",r:"Bretagne"},
-{n:"57",nom:"Moselle",r:"Grand Est"},
-{n:"58",nom:"Nièvre",r:"Bourgogne-Franche-Comté"},
-{n:"59",nom:"Nord",r:"Hauts-de-France"},
-{n:"60",nom:"Oise",r:"Hauts-de-France"},
-{n:"61",nom:"Orne",r:"Normandie"},
-{n:"62",nom:"Pas-de-Calais",r:"Hauts-de-France"},
-{n:"63",nom:"Puy-de-Dôme",r:"Auvergne-Rhône-Alpes"},
-{n:"64",nom:"Pyrénées-Atlantiques",r:"Nouvelle-Aquitaine"},
-{n:"65",nom:"Hautes-Pyrénées",r:"Occitanie"},
-{n:"66",nom:"Pyrénées-Orientales",r:"Occitanie"},
-{n:"67",nom:"Bas-Rhin",r:"Grand Est"},
-{n:"68",nom:"Haut-Rhin",r:"Grand Est"},
-{n:"69",nom:"Rhône",r:"Auvergne-Rhône-Alpes"},
-{n:"70",nom:"Haute-Saône",r:"Bourgogne-Franche-Comté"},
-{n:"71",nom:"Saône-et-Loire",r:"Bourgogne-Franche-Comté"},
-{n:"72",nom:"Sarthe",r:"Pays de la Loire"},
-{n:"73",nom:"Savoie",r:"Auvergne-Rhône-Alpes"},
-{n:"74",nom:"Haute-Savoie",r:"Auvergne-Rhône-Alpes"},
-{n:"75",nom:"Paris",r:"Île-de-France"},
-{n:"76",nom:"Seine-Maritime",r:"Normandie"},
-{n:"77",nom:"Seine-et-Marne",r:"Île-de-France"},
-{n:"78",nom:"Yvelines",r:"Île-de-France",alt:["les yvelines"]},
-{n:"79",nom:"Deux-Sèvres",r:"Nouvelle-Aquitaine"},
-{n:"80",nom:"Somme",r:"Hauts-de-France"},
-{n:"81",nom:"Tarn",r:"Occitanie"},
-{n:"82",nom:"Tarn-et-Garonne",r:"Occitanie"},
-{n:"83",nom:"Var",r:"Provence-Alpes-Côte d'Azur"},
-{n:"84",nom:"Vaucluse",r:"Provence-Alpes-Côte d'Azur"},
-{n:"85",nom:"Vendée",r:"Pays de la Loire"},
-{n:"86",nom:"Vienne",r:"Nouvelle-Aquitaine"},
-{n:"87",nom:"Haute-Vienne",r:"Nouvelle-Aquitaine"},
-{n:"88",nom:"Vosges",r:"Grand Est"},
-{n:"89",nom:"Yonne",r:"Bourgogne-Franche-Comté"},
-{n:"90",nom:"Territoire de Belfort",r:"Bourgogne-Franche-Comté",alt:["belfort"]},
-{n:"91",nom:"Essonne",r:"Île-de-France"},
-{n:"92",nom:"Hauts-de-Seine",r:"Île-de-France"},
-{n:"93",nom:"Seine-Saint-Denis",r:"Île-de-France",alt:["seine st denis"]},
-{n:"94",nom:"Val-de-Marne",r:"Île-de-France"},
-{n:"95",nom:"Val-d'Oise",r:"Île-de-France",alt:["val d oise"]},
+{n:"01",nom:"Ain",r:"Auvergne-Rhône-Alpes",x:5.23,y:46.20},
+{n:"02",nom:"Aisne",r:"Hauts-de-France",x:3.62,y:49.56},
+{n:"03",nom:"Allier",r:"Auvergne-Rhône-Alpes",x:3.33,y:46.57},
+{n:"04",nom:"Alpes-de-Haute-Provence",r:"Provence-Alpes-Côte d'Azur",alt:["alpes haute provence"],x:6.23,y:44.09},
+{n:"05",nom:"Hautes-Alpes",r:"Provence-Alpes-Côte d'Azur",x:6.08,y:44.56},
+{n:"06",nom:"Alpes-Maritimes",r:"Provence-Alpes-Côte d'Azur",x:7.27,y:43.70},
+{n:"07",nom:"Ardèche",r:"Auvergne-Rhône-Alpes",x:4.60,y:44.74},
+{n:"08",nom:"Ardennes",r:"Grand Est",x:4.72,y:49.77},
+{n:"09",nom:"Ariège",r:"Occitanie",x:1.61,y:42.96},
+{n:"10",nom:"Aube",r:"Grand Est",x:4.07,y:48.30},
+{n:"11",nom:"Aude",r:"Occitanie",x:2.35,y:43.21},
+{n:"12",nom:"Aveyron",r:"Occitanie",x:2.57,y:44.35},
+{n:"13",nom:"Bouches-du-Rhône",r:"Provence-Alpes-Côte d'Azur",alt:["bouches du rhone"],x:5.37,y:43.42},
+{n:"14",nom:"Calvados",r:"Normandie",x:-0.37,y:49.11},
+{n:"15",nom:"Cantal",r:"Auvergne-Rhône-Alpes",x:2.44,y:45.05},
+{n:"16",nom:"Charente",r:"Nouvelle-Aquitaine",x:0.16,y:45.65},
+{n:"17",nom:"Charente-Maritime",r:"Nouvelle-Aquitaine",x:-0.75,y:45.83},
+{n:"18",nom:"Cher",r:"Centre-Val de Loire",x:2.40,y:47.00},
+{n:"19",nom:"Corrèze",r:"Nouvelle-Aquitaine",x:1.77,y:45.35},
+{n:"2A",nom:"Corse-du-Sud",r:"Corse",alt:["corse du sud"],x:8.95,y:41.85},
+{n:"2B",nom:"Haute-Corse",r:"Corse",x:9.15,y:42.45},
+{n:"21",nom:"Côte-d'Or",r:"Bourgogne-Franche-Comté",alt:["cote d or","cotes d or"],x:4.85,y:47.40},
+{n:"22",nom:"Côtes-d'Armor",r:"Bretagne",alt:["cotes d armor","cote d armor"],x:-2.76,y:48.42},
+{n:"23",nom:"Creuse",r:"Nouvelle-Aquitaine",x:1.95,y:46.10},
+{n:"24",nom:"Dordogne",r:"Nouvelle-Aquitaine",x:0.72,y:45.13},
+{n:"25",nom:"Doubs",r:"Bourgogne-Franche-Comté",x:6.35,y:47.13},
+{n:"26",nom:"Drôme",r:"Auvergne-Rhône-Alpes",x:5.10,y:44.70},
+{n:"27",nom:"Eure",r:"Normandie",x:1.15,y:49.10},
+{n:"28",nom:"Eure-et-Loir",r:"Centre-Val de Loire",x:1.35,y:48.42},
+{n:"29",nom:"Finistère",r:"Bretagne",x:-4.10,y:48.25},
+{n:"30",nom:"Gard",r:"Occitanie",x:4.20,y:43.98},
+{n:"31",nom:"Haute-Garonne",r:"Occitanie",x:1.30,y:43.42},
+{n:"32",nom:"Gers",r:"Occitanie",x:0.45,y:43.68},
+{n:"33",nom:"Gironde",r:"Nouvelle-Aquitaine",x:-0.55,y:44.80},
+{n:"34",nom:"Hérault",r:"Occitanie",x:3.35,y:43.58},
+{n:"35",nom:"Ille-et-Vilaine",r:"Bretagne",x:-1.60,y:48.15},
+{n:"36",nom:"Indre",r:"Centre-Val de Loire",x:1.55,y:46.80},
+{n:"37",nom:"Indre-et-Loire",r:"Centre-Val de Loire",x:0.69,y:47.25},
+{n:"38",nom:"Isère",r:"Auvergne-Rhône-Alpes",x:5.55,y:45.30},
+{n:"39",nom:"Jura",r:"Bourgogne-Franche-Comté",x:5.75,y:46.68},
+{n:"40",nom:"Landes",r:"Nouvelle-Aquitaine",x:-0.75,y:43.95},
+{n:"41",nom:"Loir-et-Cher",r:"Centre-Val de Loire",x:1.33,y:47.60},
+{n:"42",nom:"Loire",r:"Auvergne-Rhône-Alpes",x:4.20,y:45.70},
+{n:"43",nom:"Haute-Loire",r:"Auvergne-Rhône-Alpes",x:3.75,y:45.10},
+{n:"44",nom:"Loire-Atlantique",r:"Pays de la Loire",x:-1.70,y:47.30},
+{n:"45",nom:"Loiret",r:"Centre-Val de Loire",x:2.20,y:47.90},
+{n:"46",nom:"Lot",r:"Occitanie",x:1.60,y:44.62},
+{n:"47",nom:"Lot-et-Garonne",r:"Nouvelle-Aquitaine",x:0.45,y:44.35},
+{n:"48",nom:"Lozère",r:"Occitanie",x:3.50,y:44.52},
+{n:"49",nom:"Maine-et-Loire",r:"Pays de la Loire",x:-0.55,y:47.42},
+{n:"50",nom:"Manche",r:"Normandie",x:-1.30,y:49.10},
+{n:"51",nom:"Marne",r:"Grand Est",x:4.20,y:48.95},
+{n:"52",nom:"Haute-Marne",r:"Grand Est",x:5.20,y:48.15},
+{n:"53",nom:"Mayenne",r:"Pays de la Loire",x:-0.72,y:48.20},
+{n:"54",nom:"Meurthe-et-Moselle",r:"Grand Est",x:6.18,y:48.75},
+{n:"55",nom:"Meuse",r:"Grand Est",x:5.35,y:48.95},
+{n:"56",nom:"Morbihan",r:"Bretagne",x:-2.85,y:47.85},
+{n:"57",nom:"Moselle",r:"Grand Est",x:6.60,y:49.05},
+{n:"58",nom:"Nièvre",r:"Bourgogne-Franche-Comté",x:3.50,y:47.10},
+{n:"59",nom:"Nord",r:"Hauts-de-France",x:3.35,y:50.35},
+{n:"60",nom:"Oise",r:"Hauts-de-France",x:2.40,y:49.42},
+{n:"61",nom:"Orne",r:"Normandie",x:0.15,y:48.62},
+{n:"62",nom:"Pas-de-Calais",r:"Hauts-de-France",x:2.30,y:50.50},
+{n:"63",nom:"Puy-de-Dôme",r:"Auvergne-Rhône-Alpes",x:3.20,y:45.75},
+{n:"64",nom:"Pyrénées-Atlantiques",r:"Nouvelle-Aquitaine",x:-0.75,y:43.30},
+{n:"65",nom:"Hautes-Pyrénées",r:"Occitanie",x:0.15,y:43.05},
+{n:"66",nom:"Pyrénées-Orientales",r:"Occitanie",x:2.55,y:42.60},
+{n:"67",nom:"Bas-Rhin",r:"Grand Est",x:7.60,y:48.70},
+{n:"68",nom:"Haut-Rhin",r:"Grand Est",x:7.25,y:47.90},
+{n:"69",nom:"Rhône",r:"Auvergne-Rhône-Alpes",x:4.70,y:45.85},
+{n:"70",nom:"Haute-Saône",r:"Bourgogne-Franche-Comté",x:6.10,y:47.65},
+{n:"71",nom:"Saône-et-Loire",r:"Bourgogne-Franche-Comté",x:4.55,y:46.60},
+{n:"72",nom:"Sarthe",r:"Pays de la Loire",x:0.20,y:47.98},
+{n:"73",nom:"Savoie",r:"Auvergne-Rhône-Alpes",x:6.35,y:45.50},
+{n:"74",nom:"Haute-Savoie",r:"Auvergne-Rhône-Alpes",x:6.45,y:46.05},
+{n:"75",nom:"Paris",r:"Île-de-France",x:2.35,y:48.86},
+{n:"76",nom:"Seine-Maritime",r:"Normandie",x:1.00,y:49.65},
+{n:"77",nom:"Seine-et-Marne",r:"Île-de-France",x:2.95,y:48.65},
+{n:"78",nom:"Yvelines",r:"Île-de-France",alt:["les yvelines"],x:1.85,y:48.80},
+{n:"79",nom:"Deux-Sèvres",r:"Nouvelle-Aquitaine",x:-0.35,y:46.55},
+{n:"80",nom:"Somme",r:"Hauts-de-France",x:2.20,y:49.95},
+{n:"81",nom:"Tarn",r:"Occitanie",x:2.20,y:43.80},
+{n:"82",nom:"Tarn-et-Garonne",r:"Occitanie",x:1.30,y:44.10},
+{n:"83",nom:"Var",r:"Provence-Alpes-Côte d'Azur",x:6.20,y:43.45},
+{n:"84",nom:"Vaucluse",r:"Provence-Alpes-Côte d'Azur",x:5.15,y:44.00},
+{n:"85",nom:"Vendée",r:"Pays de la Loire",x:-1.25,y:46.65},
+{n:"86",nom:"Vienne",r:"Nouvelle-Aquitaine",x:0.45,y:46.55},
+{n:"87",nom:"Haute-Vienne",r:"Nouvelle-Aquitaine",x:1.25,y:45.90},
+{n:"88",nom:"Vosges",r:"Grand Est",x:6.40,y:48.20},
+{n:"89",nom:"Yonne",r:"Bourgogne-Franche-Comté",x:3.55,y:47.80},
+{n:"90",nom:"Territoire de Belfort",r:"Bourgogne-Franche-Comté",alt:["belfort"],x:6.90,y:47.63},
+{n:"91",nom:"Essonne",r:"Île-de-France",x:2.25,y:48.52},
+{n:"92",nom:"Hauts-de-Seine",r:"Île-de-France",x:2.22,y:48.84},
+{n:"93",nom:"Seine-Saint-Denis",r:"Île-de-France",alt:["seine st denis"],x:2.48,y:48.92},
+{n:"94",nom:"Val-de-Marne",r:"Île-de-France",x:2.47,y:48.78},
+{n:"95",nom:"Val-d'Oise",r:"Île-de-France",alt:["val d oise"],x:2.20,y:49.08},
 {n:"971",nom:"Guadeloupe",r:"Outre-mer",alt:["la guadeloupe"]},
 {n:"972",nom:"Martinique",r:"Outre-mer",alt:["la martinique"]},
 {n:"973",nom:"Guyane",r:"Outre-mer",alt:["la guyane"]},
 {n:"974",nom:"La Réunion",r:"Outre-mer",alt:["reunion"]},
 {n:"976",nom:"Mayotte",r:"Outre-mer"}
 ];
-
 const REGIONS=[...new Set(DEPTS.map(d=>d.r))];
 const couleurRegion=r=>CYCLE[REGIONS.indexOf(r)%CYCLE.length];
+const parNum=Object.fromEntries(DEPTS.map(d=>[d.n,d]));
 
+/* ---------- contour de la France ---------- */
+const CONTOUR=[[2.55,51.05],[1.85,50.95],[1.37,50.06],[0.10,49.50],[-1.60,49.68],[-1.60,48.83],
+[-2.02,48.65],[-4.79,48.40],[-4.73,48.04],[-3.37,47.74],[-2.20,47.28],[-1.78,46.50],[-1.15,46.16],
+[-1.03,45.62],[-1.16,44.66],[-1.55,43.48],[-0.75,42.95],[0.66,42.70],[1.73,42.50],[3.03,42.47],
+[3.20,43.15],[3.90,43.55],[5.35,43.30],[6.00,43.10],[7.30,43.70],[7.00,44.20],[6.90,45.10],
+[7.00,45.90],[6.80,46.15],[6.15,46.20],[6.10,46.60],[7.00,47.50],[7.60,47.60],[7.80,48.60],
+[8.20,49.00],[7.10,49.10],[6.40,49.50],[5.80,49.50],[4.80,49.80],[4.20,49.95],[4.20,50.50],
+[3.70,50.35],[3.20,50.50]];
+const CORSE=[[8.57,42.68],[9.35,42.98],[9.45,42.72],[9.55,42.15],[9.28,41.55],[8.79,41.55],[8.55,42.25]];
+
+/* projection : lon/lat -> repère 0-100 */
+const K=Math.cos(46*Math.PI/180);
+const BX=[-5.2*K,9.9*K], BY=[41.3,51.3];
+const LARG=100, HAUT=LARG*(BY[1]-BY[0])/((BX[1]-BX[0]));
+const px=lon=>(lon*K-BX[0])/(BX[1]-BX[0])*LARG;
+const py=lat=>(BY[1]-lat)/(BY[1]-BY[0])*HAUT;
+const chemin=pts=>"M"+pts.map(p=>px(p[0]).toFixed(2)+","+py(p[1]).toFixed(2)).join("L")+"Z";
+/* tolérance de placement : environ 40 km */
+const TOL=(0.36/(BY[1]-BY[0]))*HAUT;
+
+/* zone de zoom automatique pour l'Île-de-France */
+const ZOOM={x0:1.65,x1:3.20,y0:48.35,y1:49.25};
+const projInv=(x,y)=>[((x/LARG)*(BX[1]-BX[0])+BX[0])/K, BY[1]-(y/HAUT)*(BY[1]-BY[0])];
+const ecart=(a,b,c,d)=>Math.hypot(px(a)-px(c),py(b)-py(d));
+
+/* ---------- comparaison des réponses ---------- */
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
   .replace(/[’'`\-–—]/g," ").replace(/[^a-z0-9 ]/g,"").replace(/\bst\b/g,"saint")
   .replace(/\s+/g," ").trim();
-
 function distance(a,b){
   const m=a.length,n=b.length;let prev=Array.from({length:n+1},(_,j)=>j);
   for(let i=1;i<=m;i++){const cur=[i];
@@ -191,151 +236,393 @@ function distance(a,b){
 }
 const cibles=d=>[norm(d.nom),...(d.alt||[]).map(norm)];
 
+/* quel autre département la saisie désigne-t-elle ? */
+function autreDept(saisie,dept){
+  const s=norm(saisie);
+  if(!s)return null;
+  let meilleur=null,best=99;
+  DEPTS.filter(x=>x.n!==dept.n).forEach(x=>{
+    const d=Math.min(...cibles(x).map(c=>distance(s,c)));
+    if(d<best){best=d;meilleur=x;}
+  });
+  if(!meilleur)return null;
+  const seuil=Math.max(1,Math.round(norm(meilleur.nom).length*0.25));
+  return best<=seuil?meilleur:null;
+}
+
 function evaluer(saisie,dept){
   const s=norm(saisie);
   if(!s)return "faux";
   if(cibles(dept).includes(s))return "juste";
-  const ecart=Math.min(...cibles(dept).map(c=>distance(s,c)));
+  const e=Math.min(...cibles(dept).map(c=>distance(s,c)));
   const ailleurs=Math.min(...DEPTS.filter(x=>x.n!==dept.n).flatMap(x=>cibles(x).map(c=>distance(s,c))));
-  if(ailleurs<=ecart)return "faux";
+  if(ailleurs<=e)return "faux";
   const seuil=Math.max(1,Math.round(norm(dept.nom).length*0.34));
-  return ecart<=seuil?"presque":"faux";
+  return e<=seuil?"presque":"faux";
 }
 
 const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dateCourte=iso=>new Date(iso).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+
+  " · "+new Date(iso).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+
+/* ---------- mémoire (localStorage) ---------- */
+const VIDE={sessions:[],stats:{},dernierRates:[]};
+let data=VIDE;
+function charger(){
+  try{const b=localStorage.getItem(CLE);data=b?JSON.parse(b):{...VIDE};}
+  catch(e){data={...VIDE};}
+  data.sessions=data.sessions||[];data.stats=data.stats||{};data.dernierRates=data.dernierRates||[];
+}
+function sauver(){try{localStorage.setItem(CLE,JSON.stringify(data));return true;}catch(e){return false;}}
+charger();
+
+const betesNoires=()=>Object.entries(data.stats).filter(([,v])=>v.rates>0)
+  .sort((a,b)=>b[1].rates-a[1].rates)
+  .map(([n,v])=>({...parNum[n],...v})).filter(d=>d.nom);
+const ratesMemoire=()=>(data.dernierRates||[]).map(n=>parNum[n]).filter(Boolean);
+/* contours officiels (IGN/INSEE via le projet france-geojson) — chargés une fois puis gardés */
+const URLS_GEO=["departements.geojson",
+  "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements-version-simplifiee.geojson"];
+const CLE_GEO="quizdepts:contours1";
+let FORMES=null;              /* null = pas encore, false = échec, sinon {code:"M..."} */
+async function chargerContours(){
+  try{
+    const cache=localStorage.getItem(CLE_GEO);
+    if(cache){FORMES=JSON.parse(cache);return;}
+  }catch(e){}
+  let gj=null;
+  for(const u of URLS_GEO){
+    try{const rep=await fetch(u);if(rep.ok){gj=await rep.json();break;}}catch(e){}
+  }
+  if(!gj){FORMES=false;return;}
+  try{
+    const f={};
+    gj.features.forEach(t=>{
+      const code=t.properties.code||t.properties.CODE_DEPT||t.properties.insee;
+      if(!code)return;
+      const polys=t.geometry.type==="Polygon"?[t.geometry.coordinates]:t.geometry.coordinates;
+      let d="";
+      polys.forEach(poly=>poly.forEach(anneau=>{
+        d+="M"+anneau.map(c=>px(c[0]).toFixed(2)+","+py(c[1]).toFixed(2)).join("L")+"Z";}));
+      f[code]=d;
+    });
+    FORMES=Object.keys(f).length?f:false;
+    if(FORMES)try{localStorage.setItem(CLE_GEO,JSON.stringify(FORMES));}catch(e){}
+  }catch(e){FORMES=false;}
+}
+
+const carteDepts=()=>DEPTS.filter(d=>d.x!==undefined);
+const voisin=d=>Math.min(...carteDepts().filter(x=>x.n!==d.n).map(x=>ecart(d.x,d.y,x.x,x.y)));
+const tolerance=d=>Math.max(1.1,Math.min(TOL,0.6*voisin(d)));
+const plusProche=(lon,lat)=>{let p=null,b=1e9;
+  carteDepts().forEach(x=>{const e=ecart(lon,lat,x.x,x.y);if(e<b){b=e;p=x;}});
+  return {dept:p,dist:b};};
 
 /* ---------- état ---------- */
-let ecran="accueil", regions=[], file=[], i=0, etat=null, bons=0, serie=0, record=0, rates=[];
-const selection=()=>regions.length?DEPTS.filter(d=>regions.includes(d.r)):DEPTS;
+let ecran="accueil", mode="ecrire", regions=[], file=[], i=0, etat=null,
+    bons=0, serie=0, record=0, rates=[], saisieEnCours="", titreSession="Les 101",
+    dernierClic=null, sauvegardee=false;
 const app=document.getElementById("app");
+const selection=()=>{
+  let l=regions.length?DEPTS.filter(d=>regions.includes(d.r)):DEPTS;
+  if(mode==="carte")l=l.filter(d=>d.x!==undefined);
+  return l;
+};
+const titreSel=()=>(regions.length?(regions.length===1?regions[0]:regions.length+" régions"):"Les 101")+
+  (mode==="carte"?" · carte":"");
 
-function lancer(liste){
-  file=melange(liste);i=0;etat=null;bons=0;serie=0;record=0;rates=[];ecran="jeu";rendre();
-  setTimeout(()=>document.getElementById("champ")?.focus(),80);
+function lancer(liste,titre){
+  file=melange(liste);titreSession=titre||titreSel();
+  i=0;etat=null;bons=0;serie=0;record=0;rates=[];saisieEnCours="";dernierClic=null;sauvegardee=false;
+  ecran=mode==="carte"?"carte":"jeu";rendre();
+  if(mode==="ecrire")setTimeout(()=>document.getElementById("champ")?.focus(),90);
 }
 
-function valider(){
-  const dept=file[i];const champ=document.getElementById("champ");
-  if(!dept||etat==="juste"||etat==="faux")return;
-  const res=evaluer(champ.value,dept);
-  if(res==="juste"){
-    etat="juste";bons++;serie++;record=Math.max(record,serie);rendre();
-    setTimeout(suivant,750);
-  }else if(res==="presque"){etat="presque";rendre();champ2();}
-  else{etat="faux";serie=0;if(!rates.some(x=>x.n===dept.n))rates.push(dept);rendre();}
+function cloturer(joues){
+  if(sauvegardee||joues.length===0)return;
+  sauvegardee=true;
+  joues.forEach(d=>{
+    const s=data.stats[d.n]||{vus:0,rates:0};
+    data.stats[d.n]={vus:s.vus+1,rates:s.rates+(rates.some(r=>r.n===d.n)?1:0)};
+  });
+  data.sessions.unshift({date:new Date().toISOString(),titre:titreSession,bons:bons,
+    total:joues.length,pct:Math.round(bons/joues.length*100),serie:record,
+    rates:rates.map(d=>d.n)});
+  data.sessions=data.sessions.slice(0,40);
+  if(rates.length)data.dernierRates=rates.map(d=>d.n);
+  sauver();
 }
-function champ2(){const c=document.getElementById("champ");if(c){c.focus();c.setSelectionRange(c.value.length,c.value.length);}}
+const rater=d=>{if(!rates.some(x=>x.n===d.n))rates.push(d);};
 
 function suivant(){
-  if(i+1>=file.length){ecran="fin";rendre();return;}
-  i++;etat=null;rendre();
-  setTimeout(()=>document.getElementById("champ")?.focus(),60);
+  if(i+1>=file.length){cloturer(file);ecran="fin";rendre();return;}
+  i++;etat=null;saisieEnCours="";dernierClic=null;rendre();
+  if(mode==="ecrire")setTimeout(()=>document.getElementById("champ")?.focus(),60);
 }
-function passer(){
-  const dept=file[i];if(!dept)return;
-  etat="faux";serie=0;if(!rates.some(x=>x.n===dept.n))rates.push(dept);rendre();
+function quitter(){
+  const joues=file.slice(0,etat?i+1:i);
+  if(joues.length>=3)cloturer(joues);
+  ecran="accueil";rendre();
 }
+
+/* ---------- mode écrire ---------- */
+function valider(){
+  const dept=file[i],champ=document.getElementById("champ");
+  if(!dept||etat==="juste"||etat==="faux")return;
+  saisieEnCours=champ.value;
+  const res=evaluer(saisieEnCours,dept);
+  if(res==="juste"){etat="juste";bons++;serie++;record=Math.max(record,serie);rendre();setTimeout(suivant,750);}
+  else if(res==="presque"){etat="presque";rendre();
+    const c=document.getElementById("champ");if(c){c.value=saisieEnCours;c.focus();}}
+  else{etat="faux";serie=0;rater(dept);rendre();}
+}
+function passer(){const d=file[i];if(!d)return;saisieEnCours="";etat="faux";serie=0;rater(d);rendre();}
+
+/* ---------- mode carte ---------- */
+function clicCarte(evt){
+  const dept=file[i];
+  if(!dept||etat)return;
+  const touche=evt.target&&evt.target.dataset?evt.target.dataset.n:null;
+  dernierClic=touche||null;
+  if(touche===dept.n){
+    etat="juste";bons++;serie++;record=Math.max(record,serie);rendre();setTimeout(suivant,800);
+  }else{
+    etat="faux";serie=0;rater(dept);rendre();
+  }
+}
+function passerCarte(){const d=file[i];if(!d)return;etat="faux";serie=0;rater(d);dernierClic=null;rendre();}
 
 /* ---------- rendu ---------- */
 function rendre(){
-  if(ecran==="accueil")return vueAccueil();
-  if(ecran==="fin")return vueFin();
-  vueJeu();
+  ({accueil:vueAccueil,jeu:vueJeu,carte:vueCarte,fin:vueFin,
+    historique:vueHistorique,betes:vueBetes}[ecran]||vueAccueil)();
 }
 
 function vueAccueil(){
   const sel=selection();
+  const mes=data.sessions.filter(s=>s.titre===titreSel());
+  const best=mes.length?mes.reduce((a,b)=>b.pct>a.pct?b:a):null;
+  const bn=betesNoires(), rm=ratesMemoire();
   app.innerHTML=`
     <div class="banniere">
       <div class="kicker">GÉOGRAPHIE</div>
-      <h1>Numéro → département</h1>
-      <p>Un numéro s'affiche, tu écris le nom. Accents et tirets ignorés.</p>
+      <h1>Les départements</h1>
+      <p>Écris les noms ou place-les sur la carte. Tes scores sont gardés.</p>
+    </div>
+    <div class="modes">
+      <button class="mode ${mode==="ecrire"?"on":""}" data-mode="ecrire">Écrire le nom<small>Un numéro, tu tapes le département</small></button>
+      <button class="mode ${mode==="carte"?"on":""}" data-mode="carte">Placer sur la carte<small>Un nom, tu touches le bon endroit</small></button>
+    </div>
+    <div class="stats">
+      <div class="carte-info"><div class="lbl">Record · ${esc(titreSel())}</div>
+        <div class="val">${best?best.bons+"/"+best.total:"—"}${best?` <span style="font-size:15px;color:${C.vert}">${best.pct}%</span>`:""}</div></div>
+      <div class="carte-info"><div class="lbl">Parties jouées</div><div class="val">${data.sessions.length}</div></div>
     </div>
     <h2>Choisis tes régions</h2>
     <div class="chips">
-      <button class="chip tout ${regions.length===0?"on":""}" data-tout="1">Les 101</button>
-      ${REGIONS.map(r=>{const on=regions.includes(r);const c=couleurRegion(r);
+      <button class="chip tout ${regions.length===0?"on":""}" data-tout="1">${mode==="carte"?"Les 96":"Les 101"}</button>
+      ${REGIONS.filter(r=>mode!=="carte"||r!=="Outre-mer").map(r=>{const on=regions.includes(r),c=couleurRegion(r);
         return `<button class="chip" data-region="${esc(r)}" style="${on?`background:${c};border-color:${c};color:${c===C.jaune?"#4A3200":"#fff"}`:""}">${esc(r)}</button>`;}).join("")}
     </div>
     <div class="actions">
-      <button class="cube" id="go" style="background:var(--vert)">Commencer (${sel.length})</button>
+      <button class="cube" id="go" style="background:${C.vert}">Commencer (${sel.length})</button>
+      ${rm.length?`<button class="cube" id="revoir" style="background:${C.orange}">Ratés d'avant (${rm.length})</button>`:""}
+    </div>
+    <div class="actions" style="margin-top:12px">
+      <button class="cube petit" id="hist" style="background:${C.violet}">Historique</button>
+      <button class="cube petit" id="bn" style="background:${C.turquoise}">Bêtes noires (${bn.length})</button>
     </div>`;
+  app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;vueAccueil();});
   app.querySelector("[data-tout]").onclick=()=>{regions=[];vueAccueil();};
   app.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{
     const r=b.dataset.region;
-    regions=regions.includes(r)?regions.filter(x=>x!==r):[...regions,r];
-    vueAccueil();
-  });
+    regions=regions.includes(r)?regions.filter(x=>x!==r):[...regions,r];vueAccueil();});
   document.getElementById("go").onclick=()=>lancer(selection());
+  document.getElementById("revoir")?.addEventListener("click",()=>{
+    const l=mode==="carte"?ratesMemoire().filter(d=>d.x!==undefined):ratesMemoire();
+    if(l.length)lancer(l,"Ratés"+(mode==="carte"?" · carte":""));});
+  document.getElementById("hist").onclick=()=>{ecran="historique";rendre();};
+  document.getElementById("bn").onclick=()=>{ecran="betes";rendre();};
 }
 
+const entete=()=>`
+  <div class="haut">
+    <button id="quitter">← Quitter</button>
+    <span>${i+1} / ${file.length}</span>
+    <span style="color:${C.vert}">${bons} bons${serie>1?" · série "+serie:""}</span>
+  </div>
+  <div class="barre"><span style="width:${((i+(etat==="juste"?1:0))/file.length)*100}%;background:${C.bleu}"></span></div>`;
+
 function vueJeu(){
-  const dept=file[i];const c=couleurRegion(dept.r);
+  const dept=file[i],c=couleurRegion(dept.r);
   const cadre=etat==="juste"?C.vert:etat==="faux"?C.rouge:etat==="presque"?C.orange:"#E2E8F0";
   const bloque=etat==="juste"||etat==="faux";
-  app.innerHTML=`
-    <div class="haut">
-      <button id="quitter">← Quitter</button>
-      <span>${i+1} / ${file.length}</span>
-      <span style="color:var(--vert)">${bons} bons${serie>1?` · série ${serie}`:""}</span>
-    </div>
-    <div class="barre"><span style="width:${((i+(etat==="juste"?1:0))/file.length)*100}%;background:${c}"></span></div>
+  const autre=etat==="faux"&&saisieEnCours?autreDept(saisieEnCours,dept):null;
+  app.innerHTML=entete()+`
     <div class="numero" style="background:${c}">${dept.n}</div>
     <input type="text" id="champ" placeholder="Écris le département…" autocomplete="off" autocorrect="off"
-           autocapitalize="off" spellcheck="false" ${bloque?"disabled":""} value="">
+           autocapitalize="off" spellcheck="false" ${bloque?"disabled":""}>
     <div class="retour">
-      ${etat==="juste"?`<p style="color:var(--vert);font-weight:700;font-size:18px;margin:0">Bravo — ${esc(dept.nom)}</p>`:""}
-      ${etat==="presque"?`<p style="color:var(--orange);font-weight:700;margin:0">Presque ! Il y a une faute de frappe, réessaie.</p>`:""}
-      ${etat==="faux"?`<div class="ligne" style="border-left:6px solid ${C.rouge}">
-          <div><div style="font-weight:800;font-size:18px">${esc(dept.nom)}</div>
-          <div style="font-size:14px;color:#64748B">${esc(dept.r)}</div></div></div>`:""}
+      ${etat==="juste"?`<p style="color:${C.vert};font-weight:700;font-size:18px;margin:0">Bravo — ${esc(dept.nom)}</p>`:""}
+      ${etat==="presque"?`<p style="color:${C.orange};font-weight:700;margin:0">Presque ! Il y a une faute de frappe, réessaie.</p>`:""}
+      ${etat==="faux"?`
+        ${autre?`<div class="ligne" style="border-left:6px solid ${C.orange};margin-bottom:6px">
+          <div><div style="font-weight:800;font-size:15px">${esc(autre.nom)}, c'est le ${autre.n}</div>
+          <div style="font-size:12.5px;color:#64748B">${esc(autre.r)}</div></div></div>`:""}
+        <div class="ligne" style="border-left:6px solid ${C.rouge}">
+          <div><div style="font-weight:800;font-size:18px">${dept.n} — ${esc(dept.nom)}</div>
+          <div style="font-size:13px;color:#64748B">${esc(dept.r)}</div></div></div>`:""}
     </div>
-    <div class="actions" style="margin-top:8px">
-      ${etat==="faux"
-        ? `<button class="cube" id="next" style="background:var(--bleu)">Suivant →</button>`
-        : `<button class="cube" id="ok" style="background:var(--vert)" ${etat==="juste"?"disabled":""}>Valider</button>
-           <button class="cube petit" id="skip" style="background:var(--gris)" ${etat==="juste"?"disabled":""}>Je sais pas</button>`}
+    <div class="actions" style="margin-top:10px">
+      ${etat==="faux"?`<button class="cube" id="next" style="background:${C.bleu}">Suivant →</button>`
+      :`<button class="cube" id="ok" style="background:${C.vert}" ${etat==="juste"?"disabled":""}>Valider</button>
+        <button class="cube petit" id="skip" style="background:${C.gris}" ${etat==="juste"?"disabled":""}>Je sais pas</button>`}
     </div>`;
   const champ=document.getElementById("champ");
-  if(champ&&window._saisie!==undefined&&etat==="presque"){champ.value=window._saisie;}
-  document.getElementById("quitter").onclick=()=>{ecran="accueil";rendre();};
+  if(champ&&!bloque&&etat==="presque")champ.value=saisieEnCours;
+  document.getElementById("quitter").onclick=quitter;
   if(champ){
-    champ.oninput=e=>{window._saisie=e.target.value;if(etat==="presque"){etat=null;}};
+    champ.oninput=e=>{saisieEnCours=e.target.value;};
     champ.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();etat==="faux"?suivant():valider();}};
   }
   document.getElementById("ok")?.addEventListener("click",valider);
   document.getElementById("skip")?.addEventListener("click",passer);
   document.getElementById("next")?.addEventListener("click",suivant);
-  if(!bloque&&etat!=="presque")window._saisie="";
+}
+
+function vueCarte(){
+  const dept=file[i];
+  if(FORMES===null){
+    app.innerHTML=entete()+`<div class="charge">Chargement de la carte de France…</div>`;
+    document.getElementById("quitter").onclick=quitter;
+    chargerContours().then(()=>{if(ecran==="carte")rendre();});
+    return;
+  }
+  if(FORMES===false){
+    app.innerHTML=entete()+`
+      <div class="charge">La carte n'a pas pu être chargée.<br>Vérifie ta connexion, puis réessaie.</div>
+      <div class="actions" style="justify-content:center">
+        <button class="cube" id="retry" style="background:${C.bleu}">Réessayer</button>
+        <button class="cube petit" id="home" style="background:${C.gris}">Accueil</button></div>`;
+    document.getElementById("quitter").onclick=quitter;
+    document.getElementById("retry").onclick=()=>{FORMES=null;rendre();};
+    document.getElementById("home").onclick=()=>{ecran="accueil";rendre();};
+    return;
+  }
+  const zoom=dept.r==="Île-de-France";
+  const vb=zoom?{x:px(ZOOM.x0),y:py(ZOOM.y1),w:px(ZOOM.x1)-px(ZOOM.x0),h:py(ZOOM.y0)-py(ZOOM.y1)}
+               :{x:0,y:0,w:LARG,h:HAUT};
+  const f=vb.w/LARG;
+  const faits=file.slice(0,i).filter(d=>!rates.some(r=>r.n===d.n)).map(d=>d.n);
+  const classe=n=>{
+    if(n===dept.n)return etat==="juste"?"ok":etat==="faux"?"cible":"";
+    if(etat==="faux"&&dernierClic===n)return "ko";
+    return faits.includes(n)?"ok":"";
+  };
+  const formes=Object.entries(FORMES).map(([n,d])=>
+    `<path d="${d}" data-n="${n}" class="dep ${classe(n)}"/>`).join("");
+  const nomTouche=etat==="faux"&&dernierClic&&dernierClic!==dept.n?parNum[dernierClic]:null;
+  app.innerHTML=entete()+`
+    <div class="consigne">
+      <div class="quoi">${esc(dept.nom)}</div>
+      <div class="sous">${zoom?"Carte zoomée sur l'Île-de-France · touche le bon département"
+                             :"Touche le département sur la carte"}</div>
+    </div>
+    <svg id="carte" class="carte" viewBox="${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}">
+      ${formes}
+      ${etat==="faux"?`<text x="${px(dept.x).toFixed(2)}" y="${py(dept.y).toFixed(2)}" class="etiq"
+        style="font-size:${(2.6*f).toFixed(2)}px;fill:#fff">${dept.n}</text>`:""}
+    </svg>
+    <div class="retour" style="min-height:56px">
+      ${etat==="juste"?`<p style="color:${C.vert};font-weight:700;font-size:18px;margin:0">Bien placé — ${dept.n}</p>`:""}
+      ${etat==="faux"?`
+        ${nomTouche?`<div class="ligne" style="border-left:6px solid ${C.orange};margin-bottom:6px">
+          <div style="font-weight:800;font-size:15px">Là, c'est ${esc(nomTouche.nom)} — ${nomTouche.n}</div></div>`:""}
+        <div class="ligne" style="border-left:6px solid ${C.rouge}">
+          <div><div style="font-weight:800;font-size:17px">${dept.n} — ${esc(dept.nom)}</div>
+          <div style="font-size:13px;color:#64748B">${esc(dept.r)}</div></div></div>`:""}
+    </div>
+    <div class="actions" style="margin-top:10px">
+      ${etat==="faux"?`<button class="cube" id="next" style="background:${C.bleu}">Suivant →</button>`
+      :`<button class="cube petit" id="skip" style="background:${C.gris}" ${etat?"disabled":""}>Je sais pas</button>`}
+    </div>`;
+  document.getElementById("quitter").onclick=quitter;
+  if(!etat)document.getElementById("carte").addEventListener("click",clicCarte);
+  document.getElementById("skip")?.addEventListener("click",passerCarte);
+  document.getElementById("next")?.addEventListener("click",suivant);
 }
 
 function vueFin(){
-  const total=file.length,pct=Math.round((bons/total)*100);
+  const total=file.length,pct=Math.round(bons/total*100);
   const fond=pct>=80?C.vert:pct>=50?C.orange:C.rouge;
-  const bilan=`${bons}/${total} · ${pct}% · série ${record}`+(rates.length?` · ratés : ${rates.map(d=>d.n+" "+d.nom).join(", ")}`:" · aucun raté");
+  const anciennes=data.sessions.filter(s=>s.titre===titreSession).slice(1);
+  const nouveauRecord=anciennes.length>0&&pct>Math.max(...anciennes.map(s=>s.pct));
+  const bilan=`${bons}/${total} · ${pct}% · série ${record} · ${titreSession}`+
+    (rates.length?` · ratés : ${rates.map(d=>d.n+" "+d.nom).join(", ")}`:" · aucun raté");
   app.innerHTML=`
     <div class="score" style="background:${fond}">
       <div class="gros">${bons}/${total}</div>
-      <div class="petit">${pct}% · meilleure série : ${record}</div>
+      <div class="ptit">${pct}% · meilleure série : ${record}</div>
+      ${nouveauRecord?`<div class="ptit" style="font-weight:800">★ Nouveau record</div>`:""}
     </div>
     ${rates.length?`
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 10px">
         <h2 style="margin:0">À revoir (${rates.length})</h2>
         <button class="lien" id="copier">Copier le bilan</button>
       </div>
       ${rates.map(d=>`<div class="ligne" style="border-left:6px solid ${couleurRegion(d.r)}">
-        <span class="num">${d.n}</span><span class="nom">${esc(d.nom)}</span><span class="reg">${esc(d.r)}</span></div>`).join("")}
-    `:""}
+        <span class="num">${d.n}</span><span class="nom">${esc(d.nom)}</span><span class="reg">${esc(d.r)}</span></div>`).join("")}`:""}
     <div class="actions">
-      ${rates.length?`<button class="cube" id="revoir" style="background:var(--fuchsia)">Rejouer les ratés</button>`:""}
-      <button class="cube" id="rejouer" style="background:var(--bleu)">Recommencer</button>
-      <button class="cube petit" id="home" style="background:var(--gris)">Accueil</button>
+      ${rates.length?`<button class="cube" id="rej" style="background:${C.fuchsia}">Rejouer les ratés</button>`:""}
+      <button class="cube" id="encore" style="background:${C.bleu}">Recommencer</button>
+      <button class="cube petit" id="home" style="background:${C.gris}">Accueil</button>
     </div>`;
   document.getElementById("copier")?.addEventListener("click",()=>navigator.clipboard?.writeText(bilan));
-  document.getElementById("revoir")?.addEventListener("click",()=>lancer(rates));
-  document.getElementById("rejouer").onclick=()=>lancer(selection());
+  document.getElementById("rej")?.addEventListener("click",()=>lancer(rates,"Ratés"+(mode==="carte"?" · carte":"")));
+  document.getElementById("encore").onclick=()=>lancer(selection());
   document.getElementById("home").onclick=()=>{ecran="accueil";rendre();};
+}
+
+function vueHistorique(){
+  const s=data.sessions;
+  app.innerHTML=`
+    <button class="lien" id="back" style="color:${C.gris}">← Retour</button>
+    <h2 style="margin-top:10px;font-size:22px">Historique</h2>
+    ${s.length===0?`<p style="color:#64748B">Aucune partie enregistrée pour l'instant.</p>`:
+      s.map(x=>{const rec=s.filter(y=>y.titre===x.titre).every(y=>y.pct<=x.pct);
+      return `<div class="ligne" style="display:block;border-left:6px solid ${x.pct>=80?C.vert:x.pct>=50?C.orange:C.rouge}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-weight:800">${x.bons}/${x.total}
+            <span style="font-size:13px;color:#94A3B8;margin-left:6px">${x.pct}%</span>
+            ${rec?`<span style="font-size:11.5px;font-weight:800;color:${C.jaune};margin-left:6px">★ record</span>`:""}</span>
+          <span style="font-size:11.5px;color:#94A3B8">${dateCourte(x.date)}</span></div>
+        <div style="font-size:13px;color:#64748B;margin-top:2px">${esc(x.titre)} · série ${x.serie}</div>
+      </div>`;}).join("")}
+    <div class="actions"><button class="cube petit" id="clear" style="background:${C.gris}">Effacer l'historique</button></div>`;
+  document.getElementById("back").onclick=()=>{ecran="accueil";rendre();};
+  document.getElementById("clear").onclick=function(){
+    if(this.dataset.sur){data={sessions:[],stats:{},dernierRates:[]};sauver();vueHistorique();}
+    else{this.dataset.sur=1;this.textContent="Confirmer l'effacement";this.style.background=C.rouge;}
+  };
+}
+
+function vueBetes(){
+  const bn=betesNoires();
+  app.innerHTML=`
+    <button class="lien" id="back" style="color:${C.gris}">← Retour</button>
+    <h2 style="margin-top:10px;font-size:22px">Mes bêtes noires</h2>
+    <p style="font-size:13px;color:#64748B;margin-top:-4px">Classées par nombre d'erreurs, toutes parties confondues.</p>
+    ${bn.length===0?`<p style="color:#64748B">Rien à signaler pour l'instant.</p>`:
+      bn.map(d=>`<div class="ligne" style="border-left:6px solid ${couleurRegion(d.r)}">
+        <span class="num">${d.n}</span><span class="nom">${esc(d.nom)}</span>
+        <span class="reg">${d.rates} erreur${d.rates>1?"s":""} / ${d.vus}</span></div>`).join("")}
+    ${bn.length?`<div class="actions"><button class="cube" id="rev" style="background:${C.fuchsia}">Réviser les ${Math.min(25,bn.length)} pires</button></div>`:""}`;
+  document.getElementById("back").onclick=()=>{ecran="accueil";rendre();};
+  document.getElementById("rev")?.addEventListener("click",()=>{
+    let l=bn.slice(0,25);
+    if(mode==="carte")l=l.filter(d=>d.x!==undefined);
+    if(l.length)lancer(l,"Bêtes noires"+(mode==="carte"?" · carte":""));});
 }
 
 rendre();
